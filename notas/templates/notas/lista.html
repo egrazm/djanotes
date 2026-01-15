@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <title>Mis Notas</title>
+</head>
+<body>
+  <h1>Mis Notas</h1>
+  <p><a href="/nueva/">➕ Crear nueva nota</a></p>
+
+  {% if notas %}
+    <ul>
+      {% for nota in notas %}
+        <li>
+          <strong>{{ nota.titulo }}</strong>
+          <small>({{ nota.creada }})</small><br/>
+          <pre style="white-space:pre-wrap">{{ nota.contenido }}</pre>
+        </li>
+      {% endfor %}
+    </ul>
+  {% else %}
+    <p>No hay notas todavía.</p>
+  {% endif %}
+</body>
+</html>
